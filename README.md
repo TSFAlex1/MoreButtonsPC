@@ -6,7 +6,7 @@ This is a PC port of the Quest mod [MoreButtons by Metalit](https://github.com/M
 
 ## Features
 
-- Two new keys next to `0` flip through the number pad pages. Each key shows the label of the page it goes to, and you can always get back to the digits.
+- Two new keys next to `0` flip through the number pad pages. Each key shows the label of the page it goes to (the left key goes back a page, the right key forward), and you can always get back to the digits.
 - **5 pages, all 32 ASCII symbols covered:**
 
 | Page | Label | Keys (bottom to top: `0`, `1`…`9`) |
@@ -14,8 +14,8 @@ This is a PC port of the Quest mod [MoreButtons by Metalit](https://github.com/M
 | Digits | `123` | `0 1 2 3 4 5 6 7 8 9` |
 | Punctuation | `?!` | `. , ? ! ' " : ; @ &` |
 | Maths | `+=` | `+ - * / = % ^ < > \|` |
-| Brackets | `()` | `( ) [ ] { } $ # ~ _` |
-| Extras | <code>~`</code> | <code>` \ ° £ ¥ © ® § ± ×</code> |
+| Brackets & more | `$#` | `( ) [ ] { } $ # ~ _` |
+| Extras | `°£` | <code>` \ ° £ ¥ © ® § ± ×</code> |
 
   The number pad is laid out `7 8 9 / 4 5 6 / 1 2 3 / [prev] 0 [next]`, so the first character of a page sits on the `0` key, the second on `1`, and so on.
 - **Smarter shift:** the caps key cycles *off → shift for one letter → caps lock → off*. Optionally tinted blue (one-time) / orange (caps lock).

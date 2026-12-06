@@ -10,7 +10,7 @@ namespace MoreButtonsPC
         public const string GithubProfile = "https://github.com/TSFAlex1";
         public const string GithubSource = "https://github.com/TSFAlex1/MoreButtonsPC";
 
-        [UIValue("version")] public string Version => typeof(Plugin).Assembly.GetName().Version.ToString(3);
+        [UIValue("version")] public string Version => "Version " + typeof(Plugin).Assembly.GetName().Version.ToString(3);
 
         [UIValue("enabled")]
         public bool Enabled { get => PluginConfig.Instance.Enabled; set => PluginConfig.Instance.Enabled = value; }

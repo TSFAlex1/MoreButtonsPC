@@ -35,7 +35,7 @@ namespace MoreButtonsPC
             "()[]{}$#~_",
             "`\\\u00b0\u00a3\u00a5\u00a9\u00ae\u00a7\u00b1\u00d7",
         };
-        public static readonly string[] Labels = { "123", "?!", "+=", "()", "~`" };
+        public static readonly string[] Labels = { "123", "?!", "+=", "$#", "°£" };
 
         public static readonly ConditionalWeakTable<HMUI.UIKeyboard, KbState> States = new ConditionalWeakTable<HMUI.UIKeyboard, KbState>();
 
@@ -79,10 +79,33 @@ namespace MoreButtonsPC
             }
         }
 
+        // The layout group does not always spread the cloned keys out, so make sure they never overlap.
+        public static void FixRow(KbState st)
+        {
+            var zero = st.Digits[0];
+            if (zero == null || st.Prev == null || st.Next == null) return;
+            var row = zero.transform.parent as RectTransform;
+            if (row == null) return;
+            LayoutRebuilder.ForceRebuildLayoutImmediate(row);
+            var rz = (RectTransform)zero.transform;
+            var rp = (RectTransform)st.Prev.transform;
+            var rn = (RectTransform)st.Next.transform;
+            if (Mathf.Abs(rp.anchoredPosition.x - rz.anchoredPosition.x) < 0.1f || Mathf.Abs(rn.anchoredPosition.x - rz.anchoredPosition.x) < 0.1f)
+            {
+                float w = rz.rect.width > 0.1f ? rz.rect.width : 7f;
+                float cx = row.rect.width > 0.1f ? row.rect.width / 2f : 10.5f;
+                float y = rz.anchoredPosition.y;
+                rp.anchoredPosition = new Vector2(cx - w, y);
+                rz.anchoredPosition = new Vector2(cx, y);
+                rn.anchoredPosition = new Vector2(cx + w, y);
+            }
+        }
+
         public static void Reset(HMUI.UIKeyboard kb)
         {
             if (!States.TryGetValue(kb, out var st)) return;
             st.Page = 0; st.Shift = 0;
+            FixRow(st);
             ApplyPage(st);
             ApplyShift(kb, st);
         }
@@ -134,7 +157,7 @@ namespace MoreButtonsPC
 
         static void Postfix(HMUI.UIKeyboard __instance)
         {
-            if (Kb.States.TryGetValue(__instance, out var st)) Kb.ApplyPage(st);
+            if (Kb.States.TryGetValue(__instance, out var st)) { Kb.FixRow(st); Kb.ApplyPage(st); }
         }
     }
 

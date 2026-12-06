@@ -1,26 +1,24 @@
-<vertical child-control-height='false' child-control-width='true' child-expand-height='false' spacing='2'>
-  <tab-selector tab-tag='mbtabs' />
+<vertical child-control-height='false' child-expand-height='false' spacing='2'>
+  <tab-selector tab-tag='tabs' />
 
-  <tab tags='mbtabs' tab-name='Settings'>
-    <vertical pad='3' spacing='1' child-control-height='false' child-expand-height='false'>
+  <tab tab-name='Settings' tags='tabs'>
+    <vertical child-control-height='false' spacing='1.5' horizontal-fit='PreferredSize' pref-width='90'>
       <toggle-setting text='Enabled' value='enabled' apply-on-change='true' hover-hint='Turn the extra keyboard pages on or off. Restart the game to apply.' />
       <toggle-setting text='One-time shift' value='one-time-shift' apply-on-change='true' hover-hint='Caps key cycles: shift for one letter, then caps lock, then off. When off it is a plain caps lock toggle.' />
       <toggle-setting text='Colour the caps key' value='tint-caps' apply-on-change='true' hover-hint='Tint the caps key blue for one-time shift and orange for caps lock.' />
-      <text text='Changes to Enabled need a game restart.' font-size='3' align='Center' color='#aaaaaa' />
     </vertical>
   </tab>
 
-  <tab tags='mbtabs' tab-name='About'>
-    <vertical pad='3' spacing='1' child-control-height='false' child-expand-height='false'>
-      <text text='MoreButtonsPC' font-size='6' align='Center' />
-      <text text='Version ~version' font-size='3.5' align='Center' color='#aaaaaa' />
-      <text text='Adds extra number-pad pages to the in-game keyboard so you can type every special character. Use the two keys next to 0 to flip through the pages (123, ?!, +=, (), ~`).' font-size='3.2' align='Center' word-wrapping='true' />
-      <text text='Made by TSFAlex1. PC port of the Quest mod MoreButtons by Metalit.' font-size='3.2' align='Center' word-wrapping='true' />
-      <horizontal spacing='2' pad-top='2'>
+  <tab tab-name='About' tags='tabs'>
+    <vertical spacing='1' horizontal-fit='PreferredSize' pref-width='90' pref-height='40' size-delta-y='40' anchor-pos-y='-28' child-expand-height='false'>
+      <horizontal pref-width='90' pref-height='7'><text text='MoreButtonsPC' font-size='5.5' align='Center' /></horizontal>
+      <horizontal pref-width='90' pref-height='4'><text text='~version' font-size='3.2' align='Center' color='#aaaaaa' /></horizontal>
+      <horizontal pref-width='90' pref-height='10'><text text='Extra number-pad pages on the in-game keyboard so you can type every special character. Use the keys either side of 0 to flip pages.' font-size='3' align='Center' word-wrapping='true' /></horizontal>
+      <horizontal pref-width='90' pref-height='7'><text text='Made by TSFAlex1. PC port of MoreButtons by Metalit (Quest).' font-size='3' align='Center' word-wrapping='true' /></horizontal>
+      <horizontal spacing='2' pref-height='9'>
         <button text='My GitHub' on-click='open-profile' hover-hint='https://github.com/TSFAlex1' />
         <button text='Source code' on-click='open-source' hover-hint='https://github.com/TSFAlex1/MoreButtonsPC' />
       </horizontal>
-      <text text='github.com/TSFAlex1/MoreButtonsPC' font-size='3' align='Center' color='#aaaaaa' />
     </vertical>
   </tab>
 </vertical>
