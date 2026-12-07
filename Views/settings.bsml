@@ -4,7 +4,7 @@
   <tab tab-name='Settings' tags='tabs'>
     <vertical child-control-height='false' spacing='1.5' horizontal-fit='PreferredSize' pref-width='90'>
       <toggle-setting text='Enabled' value='enabled' apply-on-change='true' hover-hint='Turn the extra keyboard pages on or off. Restart the game to apply.' />
-      <toggle-setting text='One-time shift' value='one-time-shift' apply-on-change='true' hover-hint='Caps key cycles: shift for one letter, then caps lock, then off. When off it is a plain caps lock toggle.' />
+      <toggle-setting text='Tap-cycle shift' value='one-time-shift' apply-on-change='true' hover-hint='On: each tap of the caps key steps through shift for one letter, caps lock, off. Off: the normal game behaviour.' />
       <toggle-setting text='Colour the caps key' value='tint-caps' apply-on-change='true' hover-hint='Tint the caps key blue for one-time shift and orange for caps lock.' />
     </vertical>
   </tab>

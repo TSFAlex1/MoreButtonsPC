@@ -5,10 +5,14 @@
     <AssemblyName>MoreButtonsPC</AssemblyName>
     <RootNamespace>MoreButtonsPC</RootNamespace>
     <Nullable>disable</Nullable>
-    <Version>1.0.0</Version>
+    <!-- Which game to build for: 1.44.1 (default) or 1.40.8 -->
+    <GameVersion Condition="'$(GameVersion)'==''">1.44.1</GameVersion>
+    <Version Condition="'$(GameVersion)'=='1.44.1'">1.1.0</Version>
+    <Version Condition="'$(GameVersion)'=='1.40.8'">1.0.0</Version>
+    <DefineConstants Condition="'$(GameVersion)'=='1.44.1'">$(DefineConstants);BS_1_44</DefineConstants>
     <DebugType>embedded</DebugType>
-    <!-- Point this at your Beat Saber 1.40.8 folder (or pass /p:BeatSaberDir=...) -->
-    <BeatSaberDir Condition="'$(BeatSaberDir)'==''">D:\BSManager\BSInstances\1.40.8</BeatSaberDir>
+    <!-- Point this at your Beat Saber folder (or pass /p:BeatSaberDir=...) -->
+    <BeatSaberDir Condition="'$(BeatSaberDir)'==''">D:\BSManager\BSInstances\$(GameVersion)</BeatSaberDir>
     <Managed>$(BeatSaberDir)\Beat Saber_Data\Managed</Managed>
   </PropertyGroup>
   <ItemGroup>
@@ -22,7 +26,7 @@
     <Reference Include="UnityEngine.CoreModule"><HintPath>$(Managed)\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="UnityEngine.UI"><HintPath>$(Managed)\UnityEngine.UI.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="UnityEngine.UIModule"><HintPath>$(Managed)\UnityEngine.UIModule.dll</HintPath><Private>false</Private></Reference>
-    <EmbeddedResource Include="manifest.json" LogicalName="MoreButtonsPC.manifest.json" />
+    <EmbeddedResource Include="manifests\$(GameVersion).json" LogicalName="MoreButtonsPC.manifest.json" />
     <EmbeddedResource Include="Views\settings.bsml" LogicalName="MoreButtonsPC.Views.settings.bsml" />
   </ItemGroup>
 </Project>

@@ -1,10 +1,10 @@
 using System;
 using System.Reflection;
 using BeatSaberMarkupLanguage.Settings;
+using BeatSaberMarkupLanguage.Util;
 using HarmonyLib;
 using IPA;
 using IPA.Config.Stores;
-using UnityEngine;
 using IPAConfig = IPA.Config.Config;
 using IPALogger = IPA.Logging.Logger;
 
@@ -15,7 +15,6 @@ namespace MoreButtonsPC
     {
         internal static IPALogger Log;
         Harmony harmony;
-        bool menuRegistered;
 
         [Init]
         public Plugin(IPALogger logger, IPAConfig config)
@@ -31,38 +30,25 @@ namespace MoreButtonsPC
             try { harmony.PatchAll(Assembly.GetExecutingAssembly()); Log.Info("Keyboard patched"); }
             catch (Exception e) { Log.Error(e); }
 
-            // BSML's settings singleton only exists once the menu has loaded, so poll until it does.
-            var go = new GameObject("MoreButtonsPC.MenuRegistrar");
-            UnityEngine.Object.DontDestroyOnLoad(go);
-            go.AddComponent<Registrar>().Init(this);
+            // BSML's settings only exist once the menu is loading (and are rebuilt after an in-game restart).
+            MainMenuAwaiter.MainMenuInitializing += RegisterMenu;
         }
 
-        class Registrar : MonoBehaviour
+        static void RegisterMenu()
         {
-            Plugin plugin; float next;
-            public void Init(Plugin p) { plugin = p; }
-            void Update()
-            {
-                if (Time.unscaledTime < next) return;
-                next = Time.unscaledTime + 1f;
-                if (plugin.TryRegisterMenu()) Destroy(gameObject);
-            }
-        }
-
-        bool TryRegisterMenu()
-        {
-            if (menuRegistered) return true;
             try
             {
                 BSMLSettings.Instance.AddSettingsMenu("MoreButtonsPC", "MoreButtonsPC.Views.settings.bsml", SettingsUI.Instance);
-                menuRegistered = true;
                 Log.Info("Settings menu registered");
             }
-            catch (Exception) { /* not ready yet */ }
-            return menuRegistered;
+            catch (Exception e) { Log.Error(e); }
         }
 
         [OnExit]
-        public void OnExit() { harmony?.UnpatchSelf(); }
+        public void OnExit()
+        {
+            MainMenuAwaiter.MainMenuInitializing -= RegisterMenu;
+            harmony?.UnpatchSelf();
+        }
     }
 }

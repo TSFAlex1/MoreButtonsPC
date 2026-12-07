@@ -1,0 +1,17 @@
+{
+  "$schema": "https://raw.githubusercontent.com/bsmg/BSIPA-MetadataFileSchema/master/Schema.json",
+  "id": "MoreButtonsPC",
+  "name": "MoreButtonsPC",
+  "author": "TSFAlex1",
+  "version": "1.1.0",
+  "description": "Overloads your keyboard! Adds extra number-pad pages to the in-game keyboard so you can type every special character. PC port of Metalit's MoreButtons (Quest).",
+  "gameVersion": "1.44.1",
+  "dependsOn": {
+    "BSIPA": "^4.3.0",
+    "BeatSaberMarkupLanguage": "^1.14.0"
+  },
+  "links": {
+    "project-home": "https://github.com/TSFAlex1/MoreButtonsPC",
+    "project-source": "https://github.com/TSFAlex1/MoreButtonsPC"
+  }
+}

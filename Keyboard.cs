@@ -13,7 +13,9 @@ namespace MoreButtonsPC
     internal class KbState
     {
         public int Page;       // index into Kb.Pages
+#if !BS_1_44
         public int Shift;      // 0 none, 1 one-time, 2 caps lock
+#endif
         public UIKeyboardKey[] Digits = new UIKeyboardKey[10];
         public UIKeyboardKey Next, Prev;
         public Graphic CapsGraphic;
@@ -40,9 +42,7 @@ namespace MoreButtonsPC
         public static readonly ConditionalWeakTable<HMUI.UIKeyboard, KbState> States = new ConditionalWeakTable<HMUI.UIKeyboard, KbState>();
 
         static readonly FieldInfo KeyCodeField = AccessTools.Field(typeof(UIKeyboardKey), "_keyCode");
-        static readonly FieldInfo ShouldCap = AccessTools.Field(typeof(HMUI.UIKeyboard), "_shouldCapitalize");
         static readonly FieldInfo KeyEvent = AccessTools.Field(typeof(HMUI.UIKeyboard), "keyWasPressedEvent");
-        static readonly MethodInfo SetCap = AccessTools.Method(typeof(HMUI.UIKeyboard), "SetKeyboardCapitalization");
 
         public static int NextPage(int p) => (p + 1) % Pages.Length;
         public static int PrevPage(int p) => (p + Pages.Length - 1) % Pages.Length;
@@ -64,19 +64,20 @@ namespace MoreButtonsPC
             SetText(st.Prev, Labels[PrevPage(st.Page)]);
         }
 
-        public static void ApplyShift(HMUI.UIKeyboard kb, KbState st)
+        // shift: 0 off, 1 one-time, 2 caps lock
+        public static void Tint(KbState st, int shift)
         {
-            bool on = st.Shift != 0;
-            ShouldCap.SetValue(kb, on);
-            SetCap.Invoke(kb, new object[] { on });
-            if (st.CapsGraphic != null)
-            {
-                Color c = st.CapsOrig;
-                if (PluginConfig.Instance.TintCaps)
-                    c = st.Shift == 1 ? new Color(0.3f, 0.8f, 1f, st.CapsOrig.a)
-                      : st.Shift == 2 ? new Color(1f, 0.75f, 0.2f, st.CapsOrig.a) : st.CapsOrig;
-                st.CapsGraphic.color = c;
-            }
+            if (st.CapsGraphic == null) return;
+#if BS_1_44
+            float alpha = st.CapsGraphic.color.a;      // whatever the game just set for this state
+#else
+            float alpha = st.CapsOrig.a;
+#endif
+            if (PluginConfig.Instance.TintCaps && shift != 0)
+                st.CapsGraphic.color = shift == 1 ? new Color(0.3f, 0.8f, 1f, alpha) : new Color(1f, 0.75f, 0.2f, alpha);
+#if !BS_1_44
+            else st.CapsGraphic.color = st.CapsOrig;   // 1.44 restores its own colour
+#endif
         }
 
         // The layout group does not always spread the cloned keys out, so make sure they never overlap.
@@ -104,10 +105,10 @@ namespace MoreButtonsPC
         public static void Reset(HMUI.UIKeyboard kb)
         {
             if (!States.TryGetValue(kb, out var st)) return;
-            st.Page = 0; st.Shift = 0;
+            st.Page = 0;
             FixRow(st);
             ApplyPage(st);
-            ApplyShift(kb, st);
+            Shift.Reset(kb, st);
         }
 
         public static void Press(HMUI.UIKeyboard kb, char c) => (KeyEvent.GetValue(kb) as Action<char>)?.Invoke(c);
@@ -182,30 +183,6 @@ namespace MoreButtonsPC
                 return false;
             }
             return true;
-        }
-
-        static void Postfix(HMUI.UIKeyboard __instance, KeyCode keyCode)
-        {
-            if (!Kb.States.TryGetValue(__instance, out var st)) return;
-            // a one-time shift is used up by the next letter
-            if (st.Shift == 1 && keyCode > KeyCode.BackQuote && keyCode < KeyCode.LeftCurlyBracket)
-            {
-                st.Shift = 0;
-                Kb.ApplyShift(__instance, st);
-            }
-        }
-    }
-
-    [HarmonyPatch(typeof(HMUI.UIKeyboard), "HandleCapsLockPressed")]
-    internal static class CapsPatch
-    {
-        static bool Prefix(HMUI.UIKeyboard __instance)
-        {
-            if (!Kb.States.TryGetValue(__instance, out var st)) return true;
-            if (PluginConfig.Instance.OneTimeShift) st.Shift = (st.Shift + 1) % 3;   // off -> shift -> caps lock -> off
-            else st.Shift = st.Shift == 0 ? 2 : 0;                                   // plain caps lock toggle
-            Kb.ApplyShift(__instance, st);
-            return false;
         }
     }
 
